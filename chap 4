@@ -1,0 +1,172 @@
+mkdir supplemental_chapter_4
+cd supplemental_chapter_4
+touch problem1.py problem2.py problem3.py problem4.py problem5.py
+from graphics import *
+import math
+
+n = int(input("Enter number of sides: "))
+radius = float(input("Enter radius: "))
+
+win = GraphWin("Regular Polygon", 500, 500)
+
+center_x = 250
+center_y = 250
+points = []
+
+angle = 360 / n
+
+for i in range(n):
+    theta = math.radians(i * angle)
+    x = center_x + radius * math.cos(theta)
+    y = center_y - radius * math.sin(theta)
+    points.append(Point(x, y))
+
+polygon = Polygon(points)
+polygon.draw(win)
+
+win.getMouse()
+win.close()
+from graphics import *
+import math
+
+n = int(input("Enter number of sides: "))
+radius = float(input("Enter radius: "))
+
+win = GraphWin("Rotated Polygon", 500, 500)
+
+center_x = 250
+center_y = 250
+points = []
+
+angle = 360 / n
+rotation = 90 + (angle / 2)
+
+for i in range(n):
+    theta = math.radians(i * angle + rotation)
+    x = center_x + radius * math.cos(theta)
+    y = center_y - radius * math.sin(theta)
+    points.append(Point(x, y))
+
+polygon = Polygon(points)
+polygon.draw(win)
+
+win.getMouse()
+win.close()
+from graphics import *
+
+win = GraphWin("Logistic Function Points", 600, 400)
+
+x_axis = Line(Point(50, 350), Point(550, 350))
+y_axis = Line(Point(50, 50), Point(50, 350))
+x_axis.draw(win)
+y_axis.draw(win)
+
+x = 0.5
+k = 3.9
+
+for i in range(100):
+    x = k * x * (1 - x)
+
+    screen_x = 50 + i * 5
+    screen_y = 350 - x * 300
+
+    point = Circle(Point(screen_x, screen_y), 2)
+    point.draw(win)
+
+win.getMouse()
+win.close()
+from graphics import *
+
+win = GraphWin("Logistic Function Lines", 600, 400)
+
+x_axis = Line(Point(50, 350), Point(550, 350))
+y_axis = Line(Point(50, 50), Point(50, 350))
+x_axis.draw(win)
+y_axis.draw(win)
+
+x = 0.5
+k = 3.9
+
+previous_point = None
+
+for i in range(100):
+    x = k * x * (1 - x)
+
+    screen_x = 50 + i * 5
+    screen_y = 350 - x * 300
+
+    current_point = Point(screen_x, screen_y)
+
+    dot = Circle(current_point, 2)
+    dot.draw(win)
+
+    if previous_point is not None:
+        line = Line(previous_point, current_point)
+        line.draw(win)
+
+    previous_point = current_point
+
+win.getMouse()
+win.close()
+from graphics import *
+
+win = GraphWin("Logistic Function Input", 700, 500)
+
+Text(Point(100, 30), "Starting value:").draw(win)
+start_entry = Entry(Point(220, 30), 10)
+start_entry.draw(win)
+
+Text(Point(100, 60), "K value:").draw(win)
+k_entry = Entry(Point(220, 60), 10)
+k_entry.draw(win)
+
+start_entry.setText("0.5")
+k_entry.setText("3.9")
+
+button = Rectangle(Point(300, 20), Point(400, 70))
+button.draw(win)
+
+button_text = Text(Point(350, 45), "Graph")
+button_text.draw(win)
+
+x_axis = Line(Point(50, 450), Point(650, 450))
+y_axis = Line(Point(50, 100), Point(50, 450))
+x_axis.draw(win)
+y_axis.draw(win)
+
+click = win.getMouse()
+
+x = float(start_entry.getText())
+k = float(k_entry.getText())
+
+previous_point = None
+
+for i in range(100):
+    x = k * x * (1 - x)
+
+    screen_x = 50 + i * 6
+    screen_y = 450 - x * 350
+
+    current_point = Point(screen_x, screen_y)
+
+    dot = Circle(current_point, 2)
+    dot.draw(win)
+
+    if previous_point is not None:
+        line = Line(previous_point, current_point)
+        line.draw(win)
+
+    previous_point = current_point
+
+button_text.setText("Exit")
+
+win.getMouse()
+win.close()
+python problem1.py
+python problem2.py
+python problem3.py
+python problem4.py
+python problem5.py
+git add .
+git commit -m "Complete supplemental chapter 4 problems"
+git push
